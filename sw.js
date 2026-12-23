@@ -1,4 +1,4 @@
-const cacheName='studio-beta-bc6db91cf8e54ff841f9'
+const cacheName='studio-beta-d1a09586dff1747cf8a6'
 self.oninstall=e=>e.waitUntil((async()=>{
  const c=await caches.open(cacheName)
  await c.add(new Request('/',{cache:'reload'}))
