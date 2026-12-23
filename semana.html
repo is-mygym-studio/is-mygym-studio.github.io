@@ -1,0 +1,515 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DWfXaH2OkZbY8U1h2iSVTKH9TDRLgRs51YApxwpsjLI=' 'sha256-LV9Acj3CHmU+r+9Q9yytJ9knviHi8MykgQ8d7N3cmOg='; style-src 'sha256-N5agqCvRlVl8GcX68iWmEFUVAWR5cGlG8F+vfKYz3VM='; worker-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<title>myGym · Semana de entrenamiento</title>
+<style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f1e7;
+  color: #192b38;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+header,
+nav {
+  background: #fffcf6;
+}
+header div,
+main,
+footer,
+nav {
+  padding: 0 max(5%, (100% - 980px)/2);
+}
+header div,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header div {
+  height: 88px;
+}
+small {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  font-weight: 750;
+  color: #004976;
+}
+nav {
+  display: flex;
+  border-bottom: 1px solid #ddd3be;
+  overflow: auto;
+}
+button {
+  border: 0;
+  cursor: pointer;
+  background: #004976;
+  color: white;
+  font: 650 15px system-ui;
+  padding: 13px 18px;
+  border-radius: 12px;
+  min-height: 44px;
+}
+button:hover {
+  filter: brightness(0.91);
+}
+nav button {
+  background: none;
+  color: #536571;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  margin-right: 28px;
+  padding: 12px 0;
+}
+nav .active {
+  color: #004976;
+  border-color: #004976;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 10px;
+}
+h1 {
+  letter-spacing: -1.3px;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.2;
+}
+main {
+  padding-top: 36px;
+  overflow-wrap: anywhere;
+}
+article,
+details {
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid #e4dccb;
+  background: #fff;
+  margin-top: 16px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.hero {
+  background: #004976;
+  color: white;
+  border: 0;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 5vw, 56px);
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  right: -76px;
+  top: -84px;
+  width: 300px;
+  height: 300px;
+  border: 1px solid #ffffff36;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 28px #ffffff0c,
+    0 0 0 58px #ffffff0c,
+    0 0 0 88px #ffffff0c;
+  pointer-events: none;
+}
+.hero small {
+  color: #f3d9a7;
+  display: block;
+  margin-bottom: 20px;
+}
+.hero button {
+  background: #f6f1e7;
+  color: #004976;
+  margin-top: 16px;
+}
+.hero p {
+  max-width: 440px;
+  color: #e3eff7;
+}
+.light {
+  background: #e8f1f7;
+  color: #004976;
+}
+footer {
+  color: #52646f;
+  font-size: 13px;
+  margin: 36px auto;
+}
+dialog {
+  border: none;
+  border-radius: 22px;
+  width: min(94%, 560px);
+  padding: 24px;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #10283888;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin: 14px 0;
+}
+input,
+textarea,
+select {
+  width: 100%;
+  margin-top: 5px;
+  border: 1px solid #b6c4ce;
+  padding: 12px;
+  font: 400 16px system-ui;
+  border-radius: 10px;
+  background: white;
+  color: inherit;
+}
+textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+input[type="checkbox"] {
+  width: auto;
+}
+pre {
+  white-space: pre-wrap;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin: 22px 0;
+}
+.days button {
+  padding: 10px 0;
+  font-size: 14px;
+}
+.days span {
+  display: block;
+  font-size: 19px;
+}
+.tag {
+  background: #f7ecd5;
+  color: #694913;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+@media (max-width: 550px) {
+  nav button {
+    font-size: 13px;
+    margin-right: 13px;
+  }
+  article {
+    padding: 16px;
+  }
+  header img {
+    width: 119px;
+  }
+  small {
+    font-size: 10px;
+  }
+  .hero:after {
+    opacity: 0.42;
+  }
+  button {
+    padding: 11px 12px;
+  }
+}
+#qr canvas {
+  display: block;
+  width: min(100%, 290px);
+  margin: 0 auto 15px;
+}
+dialog a {
+  color: #004976;
+  font-weight: 650;
+}
+dialog .row {
+  margin-top: 12px;
+}
+[role="alert"] {
+  color: #923326;
+}
+#publish {
+  width: 100%;
+  margin-top: 14px;
+}
+</style>
+<header><div><h2>myGym</h2><small>ENTRENAMIENTOS</small></div></header>
+<main><p role="status">Abriendo la semana…</p><section></section>
+<article><label>Abrir archivo .mywod<input type="file" accept=".mywod"></label>
+<p>Comprueba el origen de los archivos recibidos. La firma del archivo no certifica la identidad del entrenador.</p></article></main>
+<script>// MWD1 firma el paquete con la clave del autor. La identidad editorial requiere comprobar la procedencia.
+const Wod = (() => {
+  const enc = new TextEncoder(),
+    limit = 1048576;
+  const algorithm = { name: "ECDSA", hash: "SHA-256" };
+  const header = enc.encode("MWD1");
+  const ensure = (ok) => {
+    if (!ok) throw Error("Archivo no válido");
+  };
+  const valid = (v, n = 120) =>
+    typeof v === "string" && v.trim() && v.length <= n;
+  function check(p) {
+    ensure(
+      valid(p.id) &&
+        Number.isSafeInteger(p.rev) &&
+        p.rev > 0 &&
+        /^\d{4}-\d\d-\d\d$/.test(p.date) &&
+        new Date(p.date).getUTCDay() === 1,
+    );
+    ensure(
+      valid(p.coach) &&
+        valid(p.country) &&
+        valid(p.gym) &&
+        valid(p.contact, 250),
+    );
+    ensure(
+      Array.isArray(p.sessions) &&
+        p.sessions.length > 0 &&
+        p.sessions.length <= 350,
+    );
+    for (const s of p.sessions)
+      ensure(
+        Number.isInteger(s.day) &&
+          s.day >= 0 &&
+          s.day < 7 &&
+          valid(s.room) &&
+          valid(s.title) &&
+          valid(s.body, 16000),
+      );
+  }
+  async function compress(data, decode = false) {
+    const stream = decode
+      ? new DecompressionStream("gzip")
+      : new CompressionStream("gzip");
+    const reader = new Blob([data]).stream().pipeThrough(stream).getReader();
+    const chunks = [];
+    let size = 0;
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      if ((size += value.length) > limit) {
+        await reader.cancel();
+        throw Error("Supera 1 MiB");
+      }
+      chunks.push(value);
+    }
+    return new Blob(chunks).arrayBuffer();
+  }
+  // Contenido destinado a difusión pública. La clave de lectura es compartida.
+  async function key() {
+    return crypto.subtle.importKey(
+      "raw",
+      await crypto.subtle.digest(
+        "SHA-256",
+        enc.encode("myGym Studio / lectura pública / MWD0"),
+      ),
+      "AES-GCM",
+      false,
+      ["encrypt", "decrypt"],
+    );
+  }
+  async function seal(p, pair) {
+    check(p);
+    const plain = enc.encode(JSON.stringify(p));
+    if (plain.length > limit)
+      throw Error("La semana supera 1 MiB. Reduce el texto.");
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const cipher = await crypto.subtle.encrypt(
+      { name: "AES-GCM", iv, additionalData: header },
+      await key(),
+      await compress(plain),
+    );
+    const pub = await crypto.subtle.exportKey("raw", pair.publicKey);
+    const data = await new Blob([header, pub, iv, cipher]).arrayBuffer();
+    ensure(data.byteLength <= limit);
+    return new Blob(
+      [data, await crypto.subtle.sign(algorithm, pair.privateKey, data)],
+      { type: "application/octet-stream" },
+    );
+  }
+  async function open(file, pair) {
+    ensure(file.size > 96 && file.size <= limit + 64);
+    const raw = await file.arrayBuffer(),
+      data = raw.slice(0, -64);
+    const version = new TextDecoder().decode(data.slice(0, 4));
+    ensure(version === "MWD1" || (version === "MWD0" && pair));
+    const offset = version === "MWD1" ? 69 : 4;
+    const publicKey =
+      offset === 4
+        ? pair.publicKey
+        : await crypto.subtle.importKey(
+            "raw",
+            data.slice(4, 69),
+            { name: "ECDSA", namedCurve: "P-256" },
+            false,
+            ["verify"],
+          );
+    ensure(
+      await crypto.subtle.verify(algorithm, publicKey, raw.slice(-64), data),
+    );
+    const plain = await crypto.subtle.decrypt(
+      {
+        name: "AES-GCM",
+        iv: data.slice(offset, offset + 12),
+        additionalData: data.slice(0, 4),
+      },
+      await key(),
+      data.slice(offset + 12),
+    );
+    const p = JSON.parse(
+      new TextDecoder("utf-8", { fatal: true }).decode(
+        await compress(plain, true),
+      ),
+    );
+    check(p);
+    return p;
+  }
+  async function digest(blob) {
+    const hash = await crypto.subtle.digest(
+      "SHA-256",
+      await blob.arrayBuffer(),
+    );
+    return btoa(String.fromCharCode(...new Uint8Array(hash)))
+      .replaceAll("+", "-")
+      .replaceAll("/", "_")
+      .replace(/=+$/, "");
+  }
+  async function fetchWeek(id) {
+    if (!/^[a-zA-Z0-9_-]{43}$/.test(id))
+      throw Error("Enlace de semana incorrecto.");
+    const r = await fetch(
+      "https://raw.githubusercontent.com/is-mygym-studio/mygym-wods/main/" +
+        id +
+        ".mywod",
+      {
+        credentials: "omit",
+        redirect: "error",
+        referrerPolicy: "no-referrer",
+        signal: AbortSignal.timeout(15000),
+      },
+    );
+    if (!r.ok)
+      throw Error("La semana aún no está disponible. Inténtalo en un minuto.");
+    const reader = r.body.getReader(),
+      chunks = [];
+    let size = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if ((size += value.length) > limit + 64) {
+        await reader.cancel();
+        throw Error("Archivo demasiado grande.");
+      }
+      chunks.push(value);
+    }
+    const blob = new Blob(chunks, { type: "application/octet-stream" });
+    ensure((await digest(blob)) === id);
+    return { blob, p: await open(blob) };
+  }
+  return { seal, open, digest, fetchWeek };
+})();
+</script><script>"use strict";
+const statusLine = document.querySelector("[role=status]"),
+  section = document.querySelector("section");
+const days = [
+  "Lunes",
+  "Martes",
+  "Miércoles",
+  "Jueves",
+  "Viernes",
+  "Sábado",
+  "Domingo",
+];
+function add(parent, tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function show({ blob, p }) {
+  section.replaceChildren();
+  const head = add(section, "article", "");
+  head.className = "hero";
+  add(head, "small", "SEMANA DEL " + p.date + " · REV. " + p.rev);
+  add(head, "h1", p.gym);
+  add(head, "p", p.coach + " · " + p.country);
+  add(head, "p", p.contact);
+  const save = add(head, "button", "Descargar .mywod");
+  save.onclick = () => {
+    const link = document.createElement("a");
+    link.download = "Semana-" + p.date + "-r" + p.rev + ".mywod";
+    link.href = URL.createObjectURL(blob);
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  };
+  for (const [i, d] of days.entries()) {
+    const items = p.sessions.filter((x) => x.day === i);
+    if (!items.length) continue;
+    const panel = add(section, "details", "");
+    panel.open = !section.querySelector("details[open]");
+    add(panel, "summary", d + " · " + items.length);
+    for (const s of items) {
+      const card = add(panel, "article", "");
+      add(card, "small", s.room);
+      add(card, "h3", s.title);
+      add(card, "pre", s.body);
+    }
+  }
+}
+let job = 0;
+async function read(file) {
+  const seq = ++job;
+  section.replaceChildren();
+  const id = location.hash.slice(1);
+  if (!file && !id) {
+    statusLine.textContent = "Elige una programación para leerla.";
+    return;
+  }
+  statusLine.textContent = "Abriendo la semana…";
+  try {
+    let result;
+    if (file) result = { blob: file, p: await Wod.open(file) };
+    else {
+      const cache = await caches.open("semanas-mwd1").catch(() => null);
+      const url = "/semana.html?archivo=" + encodeURIComponent(id);
+      const cached = await cache?.match(url);
+      if (cached) {
+        const blob = await cached.blob();
+        if ((await Wod.digest(blob)) === id)
+          result = { blob, p: await Wod.open(blob) };
+      }
+      if (!result) {
+        result = await Wod.fetchWeek(id);
+        await cache?.put(url, new Response(result.blob)).catch(() => {});
+      }
+    }
+    if (seq !== job) return;
+    show(result);
+    statusLine.textContent = "Descarga una copia para conservar esta revisión.";
+  } catch {
+    if (seq === job)
+      statusLine.textContent = file
+        ? "Archivo incompatible o dañado. Pide una nueva exportación de Studio."
+        : "No se pudo verificar la semana. Comprueba tu conexión y vuelve a abrir el enlace.";
+  }
+}
+document.querySelector("input").onchange = (e) => {
+  if (e.target.files[0]) read(e.target.files[0]);
+};
+window.onhashchange = () => read();
+if ("serviceWorker" in navigator)
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+read();
+</script></html>

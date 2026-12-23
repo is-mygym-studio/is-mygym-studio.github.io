@@ -1,22 +1,44 @@
-const cacheName='studio-beta-d1a09586dff1747cf8a6'
-self.oninstall=e=>e.waitUntil((async()=>{
- const c=await caches.open(cacheName)
- await c.add(new Request('/',{cache:'reload'}))
- await self.skipWaiting()
-})())
-self.onactivate=e=>e.waitUntil((async()=>{
- for(const key of await caches.keys())if(key.startsWith('studio-beta-')&&key!==cacheName)await caches.delete(key)
- await self.clients.claim()
-})())
-self.onfetch=e=>{
- const u=new URL(e.request.url)
- if(e.request.mode!=='navigate'||u.origin!==location.origin||!['/','/index.html'].includes(u.pathname))return
- e.respondWith((async()=>{
-  const c=await caches.open(cacheName)
-  try{
-   const r=await fetch('/',{cache:'no-store'})
-   if(r.ok){await c.put('/',r.clone());return r}
-  }catch{}
-  return await c.match('/')||Response.error()
- })())
-}
+const cacheName = "studio-beta-60135ed323a4f2a0185c";
+const paths = ["/", "/semana.html"];
+self.oninstall = (e) =>
+  e.waitUntil(
+    (async () => {
+      const c = await caches.open(cacheName);
+      await c.addAll(
+        paths.map((path) => new Request(path, { cache: "reload" })),
+      );
+      await self.skipWaiting();
+    })(),
+  );
+self.onactivate = (e) =>
+  e.waitUntil(
+    (async () => {
+      for (const key of await caches.keys())
+        if (key.startsWith("studio-beta-") && key !== cacheName)
+          await caches.delete(key);
+      await self.clients.claim();
+    })(),
+  );
+self.onfetch = (e) => {
+  const u = new URL(e.request.url);
+  const path = u.pathname === "/index.html" ? "/" : u.pathname;
+  if (
+    e.request.mode !== "navigate" ||
+    u.origin !== location.origin ||
+    !paths.includes(path)
+  )
+    return;
+  e.respondWith(
+    (async () => {
+      const c = await caches.open(cacheName);
+      try {
+        const r = await fetch(path, { cache: "no-store" });
+        if (r.ok) {
+          await c.put(path, r.clone());
+          return r;
+        }
+      } catch {}
+      return (await c.match(path)) || Response.error();
+    })(),
+  );
+};
