@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DWfXaH2OkZbY8U1h2iSVTKH9TDRLgRs51YApxwpsjLI=' 'sha256-LV9Acj3CHmU+r+9Q9yytJ9knviHi8MykgQ8d7N3cmOg='; style-src 'sha256-psdEy/djXbAqsp/MRNTwLKq6IlTlIfMmJlUm4Zs90CE='; worker-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DWfXaH2OkZbY8U1h2iSVTKH9TDRLgRs51YApxwpsjLI=' 'sha256-LV9Acj3CHmU+r+9Q9yytJ9knviHi8MykgQ8d7N3cmOg='; style-src 'sha256-ssNh35AqVdFqp31o6Wg9Ub4QKG5s97HVWqmfe/P0D6k='; worker-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <title>myGym · Semana de entrenamiento</title>
 <style>* {
   box-sizing: border-box;
@@ -270,6 +270,92 @@ dialog .row {
     width: 100%;
   }
 }
+nav svg{display:none}
+.weekHead{border-radius:16px;background:#004976;color:#fff;padding:19px;overflow-wrap:anywhere;font-size:14px}
+.weekHead small{color:#f1d8a5;letter-spacing:1.2px;text-transform:uppercase}
+.weekHead :is(h1,h3){margin:5px 0;font-size:25px;line-height:1.2;letter-spacing:-.7px}
+.weekHead p{margin:8px 0 0}
+.days i{display:block;width:6px;height:6px;margin:6px auto 0;border-radius:100%}
+.days .marked{background:#007369}
+.days [aria-pressed=true] .marked{background:#efca86}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #af7020;outline-offset:2px}
+button:disabled{opacity:.65}
+button,a,summary{touch-action:manipulation}
+dialog form .actions .row{display:flex;flex-wrap:nowrap}
+.actions .row button{width:auto;flex:1}
+.actions [role=alert]:empty{display:none}
+#modal-title{outline:none}
+.review{padding:10px 14px;border-radius:13px;margin:10px 0}
+.review summary{padding:10px 0;color:#004976}
+.review pre{margin:0 0 12px}
+.review h3{margin:3px 0}
+label:has([type=checkbox]){display:flex;gap:12px;align-items:flex-start;font-size:15px}
+input[type=checkbox]{flex:none;width:22px;height:22px;accent-color:#004976;margin:2px 0}
+.steps ol{list-style:none;padding:0;counter-reset:stage}
+.steps li{position:relative;counter-increment:stage;padding:0 0 17px 42px}
+.steps li::before{content:counter(stage);display:grid;place-items:center;position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:#e8f1f7;color:#004976;font-weight:700}
+.steps li p{margin:5px 0 12px;font-size:15px;color:#425969}
+.steps li a,.steps li button{display:block;text-align:center;padding:13px 10px;width:100%;margin-top:7px;border-radius:12px}
+.steps li button[hidden]{display:none}
+.steps li a{background:#004976;color:white;text-decoration:none}
+.steps li strong{font-size:17px}
+@media(max-width:680px){
+ body.editor{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ .editor header div{padding-top:env(safe-area-inset-top);height:calc(68px + env(safe-area-inset-top))}
+ .editor header img{width:125px}
+ .editor header small{font-size:10px;letter-spacing:1px}
+ nav{position:fixed;z-index:3;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 4px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #192b380a;border:0;border-top:1px solid #dedacc}
+ nav button{margin:0;border:0;font-size:clamp(11px,3vw,14px);padding:7px 0;min-height:60px}
+ nav svg{display:block;width:23px;margin:0 auto 4px}
+ nav .active{background:#e7f1f7}
+ main{padding:14px 14px 0}
+ .editor main>section{margin-bottom:14px}
+ main>article.row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ main>article.row:has([data-action=directory]){grid-template-columns:minmax(0,1fr) auto}
+ .editor main>article.row p{margin:5px 0;color:#506572}
+ main>.hero button,main>.row>[data-action=create],main>.row>[data-action=directory]{width:100%;min-height:48px}
+ .hero p{margin:10px 0}
+ .hero button+button{margin-top:9px;background:transparent;color:#fff;border:1px solid #ffffff80}
+ .editor main>.row{gap:7px}
+ main>.row>[data-action=back]{background:none;padding:7px 0}
+ .planner{background:none;border:none;padding:0;margin:10px 0}
+ .planner>.row{margin:16px 0 10px;gap:6px}
+ .planner h2{margin:0;font-size:21px}
+ .planner .days{margin:10px 0;gap:2px;grid-template-columns:repeat(7,minmax(0,1fr))}
+ .days button{padding:8px 0;font-size:12px;min-height:66px}
+ .days .light{background:#fffcf6;border:1px solid #e3dccf}
+ .days span{margin-top:2px}
+ .planner article{margin-top:10px;padding:17px}
+ article h3{margin:5px 0}
+ pre{line-height:1.6;margin:10px 0 15px}
+ [data-action=remove]{background:none;color:#94320e}
+ [data-action=session].light{min-width:100px}
+ details>.row{padding:12px;gap:6px}
+ details>.row button{flex:1 0 auto}
+ .editor footer{margin:24px auto 0}
+ dialog{position:fixed;inset:auto 0 0;margin:0;padding:0;width:100%;max-width:none;max-height:calc(100dvh - env(safe-area-inset-top) - 6px);border-radius:23px 23px 0 0;overscroll-behavior:contain}
+ body:has(dialog[open]){overflow:hidden}
+ #modal-title{font-size:21px;line-height:1.25;letter-spacing:-.5px;margin:0;padding:19px 18px 14px;border-bottom:1px solid #e5e9ec}
+ .fields{padding:14px 18px 8px}
+ .fields>label:first-child{margin-top:2px}
+ .fields p{font-size:15px;line-height:1.45}
+ input,textarea,select{min-width:0;max-width:100%;scroll-margin-block:16px 110px}
+ input[type=date]{appearance:none;min-height:49px}
+ textarea{min-height:135px}
+ dialog{scroll-padding-bottom:90px}
+ .actions{position:sticky;bottom:0;background:#fff;border-top:1px solid #e5e9ec;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+ .actions .row{margin:0;gap:8px}
+ .actions button{min-height:48px}
+ .actions button+button{flex:1.75}
+ .actions [role=alert]{max-height:19dvh;overflow:auto}
+ #qr canvas{width:min(70vw,260px)}
+ .fields .row button,.fields .row a{width:100%;text-align:center;min-height:46px}
+ .fields .row a{padding:12px 6px}
+ .fields button[hidden]{display:none}
+ .fields .row{gap:7px}
+}
+.actions #publish{width:100%;margin:0 0 9px}
+@media(max-height:500px){form:has(#publish) .actions{position:static}}
 </style>
 <header><div><h2>myGym</h2><small>ENTRENAMIENTOS</small></div></header>
 <main><p role="status">Abriendo la semana…</p><section></section>
