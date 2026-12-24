@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-I1TACD6+IiHdob+duE6X0hDFG/KHNG53Wak4MzjfAq4=' 'sha256-1xi2NKgj0g6hDY7qZkkhIKZnFxX1m2Al0wqtiQSBBms=' 'sha256-ENCE+dv4IZoyaLcCt42oRtKamKHu0mndue/X30tlvuI='; style-src 'sha256-Kv90Okd1ycA68l2EKpPjx+pSxJGL6HWz52uInsnzk3k='; worker-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-I1TACD6+IiHdob+duE6X0hDFG/KHNG53Wak4MzjfAq4=' 'sha256-GvhUdFHfn1p1tSRo9CnqmTkHfN/mCfvrdp1zbWcMMFU=' 'sha256-ENCE+dv4IZoyaLcCt42oRtKamKHu0mndue/X30tlvuI='; style-src 'sha256-TDJ5XDjMV/KG0zFCAigq0vpZ+VKN0255OU6mnXAGJHg='; worker-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <title>myGym · Semana de entrenamiento</title>
 <style>* {
   box-sizing: border-box;
@@ -378,6 +378,11 @@ input[type=checkbox]{flex:none;width:22px;height:22px;accent-color:#004976;margi
  #limits label:nth-child(-n+2){grid-column:1/-1}
  #limits input{font-size:16px}
 }
+.recoveryTools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.recoveryTools button{flex:auto;font-size:14px;padding:10px 8px}
+.recoveryTools [data-action=backup]{background:transparent;color:#004976}
+#published .hit{line-height:1.55}
+#saveBackup{padding:12px 16px;background:#004976;color:white;border-radius:12px}
 </style>
 <header><div><h2>myGym</h2><small>ENTRENAMIENTOS</small></div></header>
 <main><p role="status">Abriendo la semana…</p><section></section>
@@ -574,7 +579,7 @@ const Wod = (() => {
     ensure((await digest(blob)) === id);
     return { blob, p: await open(blob) };
   }
-  return { seal, open, digest, fetchWeek };
+  return { seal, open, digest, fetchWeek, check };
 })();
 </script><script>"use strict";
 const statusLine = document.querySelector("[role=status]"),
