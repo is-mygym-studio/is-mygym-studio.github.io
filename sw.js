@@ -1,4 +1,4 @@
-const cacheName = "studio-beta-1655d388feea8e87499f";
+const cacheName = "studio-beta-09f48fc5ff56bc27f235";
 const paths = ["/", "/semana.html"];
 self.oninstall = (e) =>
   e.waitUntil(
@@ -32,7 +32,8 @@ self.onfetch = (e) => {
     (async () => {
       const c = await caches.open(cacheName);
       try {
-        const r = await fetch(path, { cache: "no-store" });
+        const target = path === "/" && u.searchParams.has("actualizar") ? u.href : path;
+        const r = await fetch(target, { cache: "no-store" });
         if (r.ok) {
           await c.put(path, r.clone());
           return r;
