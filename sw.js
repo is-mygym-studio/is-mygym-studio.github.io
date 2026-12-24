@@ -1,4 +1,4 @@
-const cacheName = "studio-beta-ff256838b895ac92b864";
+const cacheName = "studio-beta-2a87a831334e57836122";
 const paths = ["/", "/semana.html"];
 self.oninstall = (e) =>
   e.waitUntil(

@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DWfXaH2OkZbY8U1h2iSVTKH9TDRLgRs51YApxwpsjLI=' 'sha256-LV9Acj3CHmU+r+9Q9yytJ9knviHi8MykgQ8d7N3cmOg='; style-src 'sha256-4lq3NHtS6AD5Zm/FaSYAwJBlAUBadlgpIqa8kCJ14Pk='; worker-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1xi2NKgj0g6hDY7qZkkhIKZnFxX1m2Al0wqtiQSBBms=' 'sha256-LV9Acj3CHmU+r+9Q9yytJ9knviHi8MykgQ8d7N3cmOg='; style-src 'sha256-4lq3NHtS6AD5Zm/FaSYAwJBlAUBadlgpIqa8kCJ14Pk='; worker-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <title>myGym · Semana de entrenamiento</title>
 <style>* {
   box-sizing: border-box;
@@ -494,13 +494,13 @@ const Wod = (() => {
       .replaceAll("/", "_")
       .replace(/=+$/, "");
   }
-  async function fetchWeek(id) {
+  async function fetchWeek(id, refresh = false) {
     if (!/^[a-zA-Z0-9_-]{43}$/.test(id))
       throw Error("Enlace de semana incorrecto.");
     const r = await fetch(
       "https://raw.githubusercontent.com/is-mygym-studio/mygym-wods/main/" +
         id +
-        ".mywod",
+        ".mywod" + (refresh ? "?v=" + Date.now() : ""),
       {
         credentials: "omit",
         redirect: "error",
