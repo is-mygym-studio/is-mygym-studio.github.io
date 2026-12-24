@@ -1,4 +1,4 @@
-const cacheName = "studio-beta-46e85ff704a7598e634d";
+const cacheName = "studio-beta-f0387b85084b35615d51";
 const paths = ["/", "/semana.html"];
 self.oninstall = (e) =>
   e.waitUntil(
@@ -21,7 +21,7 @@ self.onactivate = (e) =>
   );
 self.onfetch = (e) => {
   const u = new URL(e.request.url);
-  const path = u.pathname === "/index.html" ? "/" : u.pathname;
+  const path = ["/index.html", "/studio.html"].includes(u.pathname) ? "/" : u.pathname;
   if (
     e.request.mode !== "navigate" ||
     u.origin !== location.origin ||
